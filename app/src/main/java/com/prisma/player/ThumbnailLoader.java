@@ -1,0 +1,9 @@
+package com.prisma.player;
+import android.content.Context;import android.graphics.*;import android.net.Uri;import android.os.*;import android.util.*;import android.widget.ImageView;import android.media.MediaMetadataRetriever;import java.util.concurrent.*;
+public class ThumbnailLoader {
+ private final ExecutorService pool=Executors.newFixedThreadPool(2);private final Handler main=new Handler(Looper.getMainLooper());private final LruCache<String,Bitmap> cache=new LruCache<String,Bitmap>(12*1024*1024){protected int sizeOf(String k,Bitmap b){return b.getByteCount();}};private final Context c;
+ public ThumbnailLoader(Context c){this.c=c.getApplicationContext();}
+ public void load(MediaEntry m,ImageView v){v.setTag(m.uri);Bitmap b=cache.get(m.uri);if(b!=null){v.setImageBitmap(b);return;}v.setImageDrawable(null);pool.execute(()->{Bitmap bmp=null;try{if(!m.audio&&Build.VERSION.SDK_INT>=29)bmp=c.getContentResolver().loadThumbnail(Uri.parse(m.uri),new Size(480,270),null);else {MediaMetadataRetriever r=new MediaMetadataRetriever();try{r.setDataSource(c,Uri.parse(m.uri));if(m.audio){byte[] bytes=r.getEmbeddedPicture();if(bytes!=null)bmp=BitmapFactory.decodeByteArray(bytes,0,bytes.length);}else bmp=frame(r);}finally{r.release();}}}catch(Exception ignored){}if(bmp!=null){final Bitmap out=bmp;cache.put(m.uri,out);main.post(()->{if(m.uri.equals(v.getTag()))v.setImageBitmap(out);});}});}
+ public static Bitmap frame(MediaMetadataRetriever r){if(Build.VERSION.SDK_INT>=27)return r.getScaledFrameAtTime(1000000,MediaMetadataRetriever.OPTION_CLOSEST_SYNC,480,270);Bitmap raw=r.getFrameAtTime(1000000,MediaMetadataRetriever.OPTION_CLOSEST_SYNC);if(raw==null)return null;Bitmap scaled=Bitmap.createScaledBitmap(raw,480,270,true);if(scaled!=raw)raw.recycle();return scaled;}
+ public void close(){pool.shutdownNow();cache.evictAll();}
+}

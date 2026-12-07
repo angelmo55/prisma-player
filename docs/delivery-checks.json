@@ -1,0 +1,9 @@
+{
+  "apk": "Prisma-Player-1.0.0-Android.apk",
+  "sha256": "45407ed4d1dd5b28138b8f79492585d95d6d0ee7088da307563f9d5787e5e848",
+  "signature": "apksigner verify passed",
+  "lint_errors": 0,
+  "lint_warnings": 18,
+  "full_runtime_validation": "incomplete: UI assertion in final test",
+  "physical_device_validation": "not performed"
+}

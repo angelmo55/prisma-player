@@ -1,0 +1,21 @@
+plugins { id 'com.android.application' }
+android {
+ namespace 'com.prisma.player'
+ compileSdk 35
+ buildToolsVersion "35.0.0"
+ defaultConfig { applicationId 'com.prisma.player'; minSdk 26; targetSdk 35; versionCode 3; versionName '1.0.2'; ndk { abiFilters 'armeabi-v7a', 'arm64-v8a', 'x86_64' } }
+ compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+ buildTypes { release { minifyEnabled false } }
+ packaging { jniLibs { useLegacyPackaging true } }
+}
+dependencies {
+ implementation 'androidx.recyclerview:recyclerview:1.3.2'
+ implementation 'androidx.appcompat:appcompat:1.7.0'
+ implementation 'androidx.documentfile:documentfile:1.0.1'
+ implementation 'org.videolan.android:libvlc-all:3.6.0'
+ implementation 'com.google.android.gms:play-services-cast-framework:22.0.0'
+}
+// Keep the Kotlin runtime aligned across AndroidX and Cast transitive dependencies.
+configurations.configureEach {
+ resolutionStrategy.force 'org.jetbrains.kotlin:kotlin-stdlib:1.9.20', 'org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.9.20', 'org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.9.20'
+}

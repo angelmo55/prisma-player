@@ -1,0 +1,62 @@
+[
+  {
+    "test": "Signed release installation",
+    "result": "PASS",
+    "detail": "Installed SHA-256 fcbbe224a58177e6d91147c4aeed8e13c8f1219906e54d75a717678134246653; matches delivered build: True"
+  },
+  {
+    "test": "MediaStore discovery",
+    "result": "PASS",
+    "detail": "Local MP4 and MP3 indexed and visible to app permission"
+  },
+  {
+    "test": "External MP4 playback",
+    "result": "PASS",
+    "detail": "ACTION_VIEW content URI opens video; playback position advances"
+  },
+  {
+    "test": "Picture in picture",
+    "result": "PASS",
+    "detail": "Activity is pinned; playback remains active"
+  },
+  {
+    "test": "System media transport",
+    "result": "PASS",
+    "detail": "Pause and play commands control the active session"
+  },
+  {
+    "test": "Screen-off audio",
+    "result": "PASS",
+    "detail": "MP3 playback position advances with screen off"
+  },
+  {
+    "test": "HTTP network playback",
+    "result": "PASS",
+    "detail": "HTTP MP4 through adb reverse plays; position advances. Emulator had no external network route."
+  },
+  {
+    "test": "Runtime stability",
+    "result": "PASS",
+    "detail": "No Prisma AndroidRuntime fatal exceptions during playback flow"
+  },
+  {
+    "test": "Final library discovery",
+    "result": "PASS",
+    "detail": "Installed final build detects existing MP4 and displays its real thumbnail"
+  },
+  {
+    "test": "Spanish interface",
+    "result": "PASS",
+    "detail": "Spanish library and settings labels confirmed"
+  },
+  {
+    "test": "English interface",
+    "result": "PASS",
+    "detail": "English library and settings labels confirmed"
+  },
+  {
+    "test": "Portuguese interface",
+    "result": "PASS",
+    "detail": "Português (Brasil) restored and visible"
+  }
+]

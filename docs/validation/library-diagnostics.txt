@@ -1,0 +1,15 @@
+--------- beginning of kernel
+--------- beginning of system
+--------- beginning of main
+12-04 17:15:06.453 10798 10822 D PrismaLibrary: Rows content://media/external/video/media: 1
+12-04 17:15:06.534 10798 10822 D PrismaLibrary: Rows content://media/external/audio/media: 1
+12-04 17:15:06.562 10798 10822 D PrismaLibrary: Scan result: 2
+12-04 17:15:10.100 10798 10798 D PrismaLibrary: UI items=2 player=false
+12-04 17:15:10.409 10798 10822 D PrismaLibrary: Rows content://media/external/video/media: 1
+12-04 17:15:10.976 10798 10822 D PrismaLibrary: Rows content://media/external/audio/media: 1
+12-04 17:15:10.982 10798 10822 D PrismaLibrary: Scan result: 2
+12-04 17:15:11.020 10798 10798 D PrismaLibrary: UI items=2 player=false
+12-04 17:17:08.984 10798 10822 D PrismaLibrary: Rows content://media/external/video/media: 1
+12-04 17:17:09.267 10798 10822 D PrismaLibrary: Rows content://media/external/audio/media: 1
+12-04 17:17:10.248 10798 10822 D PrismaLibrary: Scan result: 2
+12-04 17:17:10.830 10798 10798 D PrismaLibrary: UI items=2 player=true

@@ -1,0 +1,15 @@
+pluginManagement {
+ repositories {
+  if (System.getenv('PRISMA_MAVEN_PROXY')) { maven { url 'http://127.0.0.1:8765/google'; allowInsecureProtocol true }; maven { url 'http://127.0.0.1:8765/central'; allowInsecureProtocol true } }
+  else { google(); mavenCentral(); gradlePluginPortal() }
+ }
+}
+dependencyResolutionManagement {
+ repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+ repositories {
+  if (System.getenv('PRISMA_MAVEN_PROXY')) { maven { url 'http://127.0.0.1:8765/google'; allowInsecureProtocol true }; maven { url 'http://127.0.0.1:8765/central'; allowInsecureProtocol true } }
+  else { google(); mavenCentral() }
+ }
+}
+rootProject.name='PrismaPlayer'
+include ':app'
